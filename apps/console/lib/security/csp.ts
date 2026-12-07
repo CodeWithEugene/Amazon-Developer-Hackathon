@@ -2,7 +2,8 @@
  * Content-Security-Policy for the console, sent as a response header from
  * next.config.ts (the "Without Nonces" pattern in the Next.js 16 CSP guide).
  *
- * Every request the browser makes is same origin: Ring WHEP signaling and
+ * Every request the browser makes is same origin, except the footer's M8ven
+ * badge image: Ring WHEP signaling and
  * teardown go through /api/ring/stream, and fonts are self hosted by
  * next/font. The live view assigns a MediaStream to <video>.srcObject, which
  * CSP does not gate; media-src still allows blob: and mediastream: so a
@@ -26,7 +27,8 @@ export const cspDirectives = (options: { readonly dev: boolean }): CspDirectives
   "default-src": ["'self'"],
   "script-src": ["'self'", "'unsafe-inline'", ...(options.dev ? ["'unsafe-eval'"] : [])],
   "style-src": ["'self'", "'unsafe-inline'"],
-  "img-src": ["'self'", "blob:", "data:"],
+  // m8ven.ai serves the live trust badge in the site footer.
+  "img-src": ["'self'", "blob:", "data:", "https://m8ven.ai"],
   "font-src": ["'self'"],
   "connect-src": ["'self'"],
   "media-src": ["'self'", "blob:", "mediastream:"],

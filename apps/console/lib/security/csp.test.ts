@@ -30,6 +30,10 @@ describe("console Content-Security-Policy", () => {
         expect(directive(policy, "connect-src")).toEqual(["'self'"])
       })
 
+      it("allows images only from its own origin, blob:, data: and the M8ven badge host", () => {
+        expect(directive(policy, "img-src")).toEqual(["'self'", "blob:", "data:", "https://m8ven.ai"])
+      })
+
       it("blocks plugins and framing", () => {
         expect(directive(policy, "object-src")).toEqual(["'none'"])
         expect(directive(policy, "frame-ancestors")).toEqual(["'none'"])

@@ -56,6 +56,14 @@ export function SiteFooter() {
         <Link href="/terms" className="underline underline-offset-4">
           Terms
         </Link>
+        <a href="https://m8ven.ai/mcp/codewitheugene/amazon-developer-hackathon?s=docs" rel="noopener" className="ml-auto">
+          {/* eslint-disable-next-line @next/next/no-img-element -- remote SVG badge; next/image would need SVG opt-in */}
+          <img
+            src="https://m8ven.ai/badge/mcp/codewitheugene/amazon-developer-hackathon?variant=verified"
+            alt="M8ven Verified"
+            height={20}
+          />
+        </a>
       </div>
     </footer>
   )
