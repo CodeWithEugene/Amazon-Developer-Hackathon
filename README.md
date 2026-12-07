@@ -1,5 +1,7 @@
 # VisitProof
 
+[![M8ven Verified](https://m8ven.ai/badge/mcp/codewitheugene/amazon-developer-hackathon?variant=verified)](https://m8ven.ai/mcp/codewitheugene/amazon-developer-hackathon?s=readme)
+
 **Proof of presence for home care, from the doorbell already at the door.**
 
 VisitProof is a Ring Appstore app and web console for home-care agencies and the families who employ them. It turns the events a Ring doorbell already produces into an independent, timestamped, tamper-evident record of when a caregiver arrived at and left a client's home, matched against the agency's schedule and the caregiver's own Electronic Visit Verification (EVV) clock-in.
