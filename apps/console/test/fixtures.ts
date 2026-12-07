@@ -129,7 +129,10 @@ export const exception = (v: Visit, kind: Exception["kind"], overrides: Partial<
 /** 9:00 AM Eastern (13:00Z during EDT) on the day `daysAgo` before `now`. */
 export const nineAmEastern = (now: Date, daysAgo: number): Date => {
   const base = new Date(now.getTime() - daysAgo * DAY)
-  return new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), 13, 0))
+  // 9:00 AM Eastern is 13:00 UTC under EDT and 14:00 UTC under EST.
+  const edt = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), 13, 0))
+  const hour = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", hourCycle: "h23" }).format(edt)
+  return hour === "9" ? edt : new Date(edt.getTime() + HOUR)
 }
 
 export interface TestStore {

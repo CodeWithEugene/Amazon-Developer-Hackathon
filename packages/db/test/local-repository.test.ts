@@ -156,7 +156,8 @@ describe("local repository round-trip", () => {
   })
 
   it("claims webhook receipts exactly once (replay protection)", async () => {
-    const now = new Date("2026-10-01T14:00:00.000Z")
+    // Wall-clock time: receipts expire after 30 days and are pruned against the real clock.
+    const now = new Date()
     expect(await repo.webhookReceipts.claim("req-abc", now)).toBe(true)
     expect(await repo.webhookReceipts.claim("req-abc", now)).toBe(false)
     expect(await repo.webhookReceipts.claim("req-other", now)).toBe(true)
